@@ -1,0 +1,28 @@
+=========================================
+RELATÓRIO GERAL DO SISTEMA LOCKER
+Data de Geração: 03/12/2025 17:28:16
+=========================================
+
+[STATUS ATUAL DOS LOCKERS] (3 cadastrados)
+--------------------------------------------------
+ID 101 (Pequeno) -> LIVRE
+ID 102 (Médio) -> LIVRE
+ID 103 (Grande) -> LIVRE
+
+[USUÁRIOS E HISTÓRICO]
+--------------------------------------------------
+USUÁRIO: Andrey (ID: admin01)
+   Tipo: Administrador
+   Em uso agora: Nenhum
+   Histórico: Vazio
+------------------------------
+USUÁRIO: Carlos (ID: user01)
+   Tipo: Comum
+   Em uso agora: Nenhum
+   Histórico: Vazio
+------------------------------
+USUÁRIO: Andrey (ID: 1)
+   Tipo: Comum
+   Em uso agora: Nenhum
+   Histórico: Vazio
+------------------------------

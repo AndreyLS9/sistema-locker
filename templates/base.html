@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sistema Locker</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005A9C",
+              "background-light": "#FFFFFF",
+              "background-dark": "#101922",
+              "text-light": "#333333",
+              "text-dark": "#f8fafc",
+              "border-light": "#DDDDDD",
+              "border-dark": "#334155",
+              "success": "#28a745",
+              "error": "#dc3545",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+      }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+    <div class="layout-container flex h-full grow flex-col">
+        
+        <header class="sticky top-0 z-50 flex items-center justify-center border-b border-solid border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark/80 backdrop-blur-sm">
+            <div class="flex items-center justify-between w-full max-w-6xl px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-2xl">lock</span>
+                    <a href="/" class="text-lg font-bold tracking-tight text-text-light dark:text-text-dark hover:text-primary">Sistema Locker</a>
+                </div>
+                
+                {% if session.get('user_id') %}
+                <div class="flex items-center gap-4">
+                    <p class="text-sm text-text-light dark:text-text-dark hidden sm:block">
+                        Olá, <strong>{{ session.get('user_nome') }}</strong>
+                    </p>
+                    <a href="/logout" class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+                        <span class="material-symbols-outlined text-base">logout</span>
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="{{ url_for('perfil') }}">
+                            <span class="material-symbols-outlined">settings</span>
+                            <p class="text-sm font-medium">Configurações</p>
+                        </a>
+                        <span class="truncate">Sair</span>
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <main class="flex flex-1 justify-center p-4 sm:p-6 md:p-8">
+            <div class="flex w-full max-w-6xl flex-col">
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="space-y-3 mb-6">
+                        {% for category, message in messages %}
+                            {% if category == 'success' %}
+                                <div class="flex items-center justify-between gap-4 rounded-lg border border-green-200 bg-green-50 p-4 text-green-800 dark:border-green-800 dark:bg-green-950/50 dark:text-green-300">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined">check_circle</span>
+                                        <p class="text-sm font-medium">{{ message }}</p>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="flex items-center justify-between gap-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined">error</span>
+                                        <p class="text-sm font-medium">{{ message }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <div class="flex flex-col flex-1">
+                    {% block content %}{% endblock %}
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="flex justify-center border-t border-solid border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark">
+            <div class="flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm sm:flex-row">
+                <p class="text-text-light/70 dark:text-text-dark/70">© 2025 Sistema Locker. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-6">
+                    <a class="text-text-light/70 dark:text-text-dark/70 transition-colors hover:text-primary" href="#">Suporte</a>
+                    <a class="text-text-light/70 dark:text-text-dark/70 transition-colors hover:text-primary" href="#">Ajuda</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

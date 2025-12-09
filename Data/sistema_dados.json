@@ -1,0 +1,123 @@
+{
+    "usuarios": {
+        "admin01": {
+            "nome": "Andrey",
+            "senha": "1234",
+            "tipo": "admin",
+            "lockers_reservados_ids": [],
+            "historico_reservas": []
+        },
+        "user01": {
+            "nome": "Carlos",
+            "senha": "1234",
+            "tipo": "usuario",
+            "lockers_reservados_ids": [
+                103,
+                105
+            ],
+            "historico_reservas": [
+                {
+                    "locker_id": 101,
+                    "data_reserva": "2025-12-03T20:17:01.334463",
+                    "data_liberacao": "2025-12-03T20:17:09.938014",
+                    "tipo": "Pequeno",
+                    "status": "Liberado"
+                },
+                {
+                    "locker_id": 101,
+                    "data_reserva": "2025-12-03T20:18:29.088050",
+                    "data_liberacao": "2025-12-03T20:18:30.972726",
+                    "tipo": "Pequeno",
+                    "status": "Liberado"
+                },
+                {
+                    "locker_id": 101,
+                    "data_reserva": "2025-12-03T20:22:59.544213",
+                    "data_liberacao": "2025-12-03T20:23:01.495035",
+                    "tipo": "Pequeno",
+                    "status": "Liberado"
+                },
+                {
+                    "locker_id": 101,
+                    "data_reserva": "2025-12-03T20:23:09.334030",
+                    "data_liberacao": "2025-12-03T23:19:32.214676",
+                    "tipo": "Pequeno",
+                    "status": "Devolvido com Atraso"
+                },
+                {
+                    "locker_id": 103,
+                    "data_reserva": "2025-12-03T20:23:12.925489",
+                    "data_liberacao": null,
+                    "tipo": "Grande",
+                    "status": "Reservado"
+                },
+                {
+                    "locker_id": 105,
+                    "data_reserva": "2025-12-03T20:23:15.345131",
+                    "data_liberacao": null,
+                    "tipo": "Grande",
+                    "status": "Reservado"
+                }
+            ]
+        },
+        "1": {
+            "nome": "Andrey",
+            "senha": "123456",
+            "tipo": "usuario",
+            "lockers_reservados_ids": [],
+            "historico_reservas": []
+        }
+    },
+    "lockers": {
+        "101": {
+            "tamanho": "Pequeno",
+            "status": "LIVRE",
+            "reservado_por": null,
+            "data_reserva": null,
+            "tempo_limite": null
+        },
+        "102": {
+            "tamanho": "Médio",
+            "status": "LIVRE",
+            "reservado_por": null,
+            "data_reserva": null,
+            "tempo_limite": null
+        },
+        "103": {
+            "tamanho": "Grande",
+            "status": "OCUPADO",
+            "reservado_por": "Carlos",
+            "data_reserva": "2025-12-03T20:23:12.921315",
+            "tempo_limite": "2025-12-04T00:23:12.921315"
+        },
+        "104": {
+            "tamanho": "Pequeno",
+            "status": "LIVRE",
+            "reservado_por": null,
+            "data_reserva": null,
+            "tempo_limite": null
+        },
+        "105": {
+            "tamanho": "Grande",
+            "status": "OCUPADO",
+            "reservado_por": "Carlos",
+            "data_reserva": "2025-12-03T20:23:15.345131",
+            "tempo_limite": "2025-12-04T00:23:15.345131"
+        },
+        "106": {
+            "tamanho": "Médio",
+            "status": "LIVRE",
+            "reservado_por": null,
+            "data_reserva": null,
+            "tempo_limite": null
+        },
+        "107": {
+            "tamanho": "Grande",
+            "status": "LIVRE",
+            "reservado_por": null,
+            "data_reserva": null,
+            "tempo_limite": null
+        }
+    },
+    "ultima_atualizacao": "2025-12-03T23:21:34.128355"
+}
