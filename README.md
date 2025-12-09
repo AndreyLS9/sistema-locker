@@ -40,7 +40,7 @@ Um sistema completo de gestão de armários (lockers) escolares ou corporativos,
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/SEU-USUARIO/sistema-locker.git](https://github.com/SEU-USUARIO/sistema-locker.git)
+   git clone [https://github.com/AndreyLS9/sistema-locker.git](https://github.com/AndreyLS9/sistema-locker.git)
    cd sistema-locker
 
    
